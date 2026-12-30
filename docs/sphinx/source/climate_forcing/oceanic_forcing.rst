@@ -61,7 +61,7 @@ The parameter ``FLOATING_ICE_BASAL_MELTING`` in the run-specs headers allows spe
 
   where :math:`d` is the draft (depth of the ice-shelf base below sea level), :math:`\beta_\mathrm{sw}=7.61\times{}10^{-4}\,\mathrm{K\,m^{-1}}` the Clausius-Clapeyron gradient and :math:`\Delta{}T_\mathrm{m,sw}=1.85^\circ\mathrm{C}` the melting-point lowering due to the average salinity of sea water.
 
-For the Antarctic ice sheet, two additional options are available\:
+For the Antarctic ice sheet, four additional options are available\:
 
 * ``5``: Sector-wise, local parameterization as a function of the thermal forcing (Greve and Galton-Fenzi :cite:`greve_galton-fenzi_2017`). This parameterization is modified after Beckmann and Goosse :cite:`beckmann_goosse_2003`, with a linear dependence on the thermal forcing :math:`T_\mathrm{f}` and an additional power-law dependence on the draft :math:`d`\:
 
@@ -76,7 +76,7 @@ For the Antarctic ice sheet, two additional options are available\:
 
   The parameters :math:`\Omega` and :math:`\alpha` result from a tuning procedure for eight different sectors, using observed present-day melt rates as a target (as explained in the main part and appendix of Greve and Galton-Fenzi :cite:`greve_galton-fenzi_2017`). For the thermal forcing :math:`T_\mathrm{f}`, :math:`T_\mathrm{oc}` is chosen for each sector as the sector-averaged temperature at 500 metres depth just outside the ice-shelf cavity (computed with data from the World Ocean Atlas 2009 :cite:`locarnini_etal_2010`), while :math:`T_\mathrm{b}` is computed by Eq. |nbsp| :eq:`eq_ice_shelf_bas_temp`.
 
-* ``6``: "ISMIP6 standard approach": Sector-wise, non-local quadratic parameterization for the 18 IMBIE-2016 sectors (Rignot and Mouginot :cite:`rignot_mouginot_2016`, The IMBIE Team :cite:`imbie_2018`), where the two sectors feeding the Ross ice shelf and the two sectors feeding the Filchner--Ronne ice shelf are combined, leaving 16 distinct sectors (Jourdain et al. :cite:`jourdain_etal_2020`, Seroussi et al. :cite:`seroussi_etal_2020`). The parameterization depends on the local thermal forcing :math:`T_\mathrm{f}` and the sector-averaged thermal forcing :math:`\langle{}T_\mathrm{f}\rangle{}_\mathrm{sector}` as follows\:
+* ``6``: "ISMIP6 standard approach": Sector-wise, local or semi-local quadratic parameterization for the 18 IMBIE-2016 sectors (Rignot and Mouginot :cite:`rignot_mouginot_2016`, The IMBIE Team :cite:`imbie_2018`), where the two sectors feeding the Ross ice shelf and the two sectors feeding the Filchner--Ronne ice shelf are combined, leaving 16 distinct sectors (Jourdain et al. :cite:`jourdain_etal_2020`, Seroussi et al. :cite:`seroussi_etal_2020`). The parameterization depends on the local thermal forcing :math:`T_\mathrm{f}` and the sector-averaged thermal forcing :math:`\langle{}T_\mathrm{f}\rangle{}_\mathrm{sector}` as follows\:
 
   .. math::
     :label: eq_ice_shelf_bas_melt_6
@@ -91,6 +91,14 @@ For the Antarctic ice sheet, two additional options are available\:
   where :math:`\rho`, :math:`\rho_\mathrm{sw}`, :math:`L` and :math:`c_\mathrm{sw}` are defined as in Eq. |nbsp| :eq:`eq_ice_shelf_bas_melt_5`. The coefficient :math:`\gamma_0`, similar to an exchange velocity, and the sectorial temperature offsets :math:`\delta{}T_\mathrm{sector}` are obtained by calibrating the parameterization against observations (see Jourdain et al. :cite:`jourdain_etal_2020`).
 
   The thermal forcing at the ice--ocean interface is derived by extrapolating the oceanic fields from GCMs into the ice-shelf cavities. Following the ISMIP6-Antarctica protocol, it must be provided as NetCDF input files that contain for each year the mean-annual, 3D thermal forcing for the entire computational domain. Thereby, this option allows prescribing a time-dependent thermal forcing (which is currently not the case for the other options). For the detailed parameter settings, see the description in the run-specs headers.
+
+* ``7``: "ISMIP7 standard approach": Similar to ``6``, but using the thermal-forcing- and salinity-dependent parameterization by Reese et al. :cite:`reese_etal_2026` (their Eqs. (1) and (2)).
+
+  The thermal forcing and salinity at the ice--ocean interface are derived by extrapolating the oceanic fields from GCMs into the ice-shelf cavities. Following the ISMIP7-Antarctica protocol, they must be provided as NetCDF input files that contain for each year the mean-annual, 3D forcings for the entire computational domain. For the detailed parameter settings, see the description in the run-specs headers.
+
+* ``8``: Sector-wise power relationship by Galton-Fenzi :cite:`galton-fenzi_2026`.
+
+  This parameterization requires the same forcing as ``7`` (thermal forcing and salinity at the ice--ocean interface).
 
 For all cases, an additional scaling factor :math:`S_\mathrm{w}` can be applied (:math:`a_\mathrm{b}\rightarrow{}S_\mathrm{w}\,a_\mathrm{b}`), defined as
 
@@ -115,7 +123,7 @@ The options for calving of ice shelves (floating ice) can be selected in the run
 
 * ``3``: "Float-kill": Instantaneous removal of all floating ice.
 
-For the Antarctic ice sheet, yearly ISMIP6-type ice-shelf collapse masks can be prescribed (Seroussi et al. :cite:`seroussi_etal_2020`). This requires the setting ``ICE_SHELF_COLLAPSE_MASK = 1`` and additional parameters as described in the run-specs headers.
+For the Antarctic ice sheet, yearly `ISMIP6/7 <https://www.ismip.org>`__-type ice-shelf collapse masks can be prescribed (Seroussi et al. :cite:`seroussi_etal_2020`). This requires the setting ``ICE_SHELF_COLLAPSE_MASK = 1`` and additional parameters as described in the run-specs headers.
 
 .. _calving_marine_ice:
 
@@ -141,4 +149,11 @@ For calving of grounded marine ice, the following options are available\:
 
     Schematic of underwater ice calving. The purple area marks the marine grounded ice, the white area the "underwater ice" (fulfilling the floating condition) for which the calving law (Eq. |nbsp| :eq:`eq_uw_ice_calving`) is applied.
 
-For the Greenland ice sheet, yearly ISMIP6-type retreat masks can be prescribed (Goelzer et al. :cite:`goelzer_etal_2020`). This requires the setting ``RETREAT_MASK = 1`` and additional parameters as described in the run-specs headers.
+.. _frontal_melting_marine_ice:
+
+Marine-ice frontal melting
+==========================
+
+For the Greenland ice sheet, frontal melting at marine grounded ice fronts can be prescribed by the ISMIP7-recommended parameterization (Rignot et al. :cite:`rignot_etal_2016`, their Eq. (1)), to be selected by the setting ``FRONTAL_MELTING = 1``. It depends on both subglacial discharge and ocean thermal forcing, to be prescribed as 2D forcing fields for each year.
+
+For the detailed parameter settings, see the description in the run-specs headers.

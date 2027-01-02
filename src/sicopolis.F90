@@ -4,8 +4,8 @@
 !             (SImulation COde for POLythermal Ice Sheets)
 !
 #define       MODEL_SICOPOLIS
-#define       VERSION '26'
-#define       DATE    '2026-12-30'
+#define       VERSION '27'
+#define       DATE    '2027-01-02'
 !
 !! Main program of SICOPOLIS.
 !!
